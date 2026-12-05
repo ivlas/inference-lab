@@ -19,7 +19,8 @@ services:
       --flash-attn on
       --cache-type-k q8_0
       --cache-type-v q8_0
-      --n-cpu-moe 24
+      --cpu-moe
+      --moe-cache-mib 10240
       --no-mmproj
       --load-mode mmap
       --lazy-mode on
