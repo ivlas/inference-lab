@@ -1,0 +1,17 @@
+[project]
+name = "inference-lab"
+version = "0.1.0"
+description = "A single-GPU homelab for testing and benchmarking LLM inference"
+readme = "README.md"
+authors = [
+    { name = "ivlas", email = "134139331+ivlas@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+inference-lab = "inference_lab.bench:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
