@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Copy to .opencode/opencode.jsonc (gitignored) or set GPUBOX_BASE_URL
+  // to point at your local OpenAI-compatible endpoint.
+  "providers": {
+    "gpubox": {
+      "name": "gpubox",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "{env:GPUBOX_BASE_URL}"
+      },
+      "models": {
+        "qwen4": { "name": "Qwen4 35B-A3B" }
+      }
+    }
+  }
+}

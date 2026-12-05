@@ -16,6 +16,10 @@ dist/
 .env.*
 !.env.example
 
+# Local OpenCode config (keep the example template)
+.opencode/opencode.jsonc
+!.opencode/opencode.example.jsonc
+
 # Downloaded models and raw benchmark output
 /models/
 /runs/
