@@ -14,20 +14,20 @@ services:
       --alias qwen4
       --host 0.0.0.0
       --port 8080
-      --ctx-size 65536
+      --ctx-size 262144
+      --cache-type-k q4_0
+      --cache-type-v q4_0
+      --moe-cache-mib 8192
+      --cpu-moe
       --parallel 1
       --flash-attn on
-      --cache-type-k q8_0
-      --cache-type-v q8_0
-      --cpu-moe
-      --moe-cache-mib 10240
       --no-mmproj
       --load-mode mmap
       --lazy-mode on
       -ot per_layer_token_embd=CPU
       --spec-type draft-mtp
       --spec-draft-n-max 2
-      --reasoning off
+      --reasoning-budget 1024
 
 volumes:
   model-cache:
