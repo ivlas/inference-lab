@@ -1,5 +1,17 @@
 # Qwen4 35B-A3B
 
-Serves [Qwen4 35B-A3B](https://unsloth.ai/docs/models/qwen4) (UD-Q4_K_XL) with the llama.cpp CUDA server: 256K context, q4_0 KV cache, MoE experts offloaded to CPU with an 8 GiB cache, and MTP speculative decoding.
+Serves Qwen4 35B-A3B with the llama.cpp CUDA server in two quantization variants:
 
-Start it with `docker compose up -d` and measure prefill/decode throughput with `inference-lab bench`.
+| Configuration | Quantization | MoE cache | Lazy loading |
+|---|---|---|---|
+| `compose-q3.yaml` | ISTA-DASLab IQ3_XXS (GSQ-RCO) | 9 GiB | No |
+| `compose-q4.yaml` | Unsloth UD-Q4_K_XL | 8 GiB | Yes |
+
+Both configurations use 256K context, q4_0 KV cache, CPU MoE offloading, Flash Attention, and MTP speculative decoding.
+
+Start either configuration:
+
+- Q3: `docker compose -f compose-q3.yaml up -d`
+- Q4: `docker compose -f compose-q4.yaml up -d`
+
+Measure prefill and decode throughput with `inference-lab bench`.

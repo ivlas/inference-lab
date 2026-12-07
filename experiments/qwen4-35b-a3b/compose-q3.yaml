@@ -1,0 +1,48 @@
+services:
+  download:
+    image: python:3.12-slim
+    volumes:
+      - model-cache:/models
+    command: >
+      sh -c "
+      pip install --no-cache-dir huggingface_hub &&
+      hf download ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF
+      Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
+      ngram/Qwen4-35B-A3B-ngram-BF16.gguf
+      --local-dir /models
+      "
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda13
+    gpus: all
+    depends_on:
+      download:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - model-cache:/models:ro
+    command: >-
+      -m /models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
+      --ple /models/ngram/Qwen4-35B-A3B-ngram-BF16.gguf
+      --alias qwen4-gsq
+      --host 0.0.0.0
+      --port 8080
+      --ctx-size 262144
+      --cache-type-k q4_0
+      --cache-type-v q4_0
+      --n-gpu-layers 99
+      --cpu-moe
+      --moe-cache-mib 9216
+      --batch-size 512
+      --ubatch-size 512
+      --parallel 1
+      --flash-attn on
+      --no-mmproj
+      --load-mode mmap
+      --lazy-mode off
+      --spec-type draft-mtp
+      --spec-draft-n-max 2
+      --reasoning-budget 1024
+
+volumes:
+  model-cache:
