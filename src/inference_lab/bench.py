@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from statistics import median
@@ -29,10 +30,14 @@ def benchmark(args: argparse.Namespace) -> None:
 
 
 def post(args: argparse.Namespace, endpoint: str, payload: dict) -> dict:
+    headers = {"Content-Type": "application/json"}
+    if api_key := os.environ.get("STRATA_API_KEY"):
+        headers["Authorization"] = f"Bearer {api_key}"
+
     request = Request(
         args.base_url.rstrip("/") + endpoint,
         data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json"},
+        headers=headers,
     )
     with urlopen(request, timeout=args.timeout) as response:
         return json.load(response)

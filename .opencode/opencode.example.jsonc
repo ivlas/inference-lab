@@ -1,16 +1,40 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  // Copy to .opencode/opencode.jsonc (gitignored) or set GPUBOX_BASE_URL
-  // to point at your local OpenAI-compatible endpoint.
+  // Copy to .opencode/opencode.jsonc (gitignored).
+  // Inside Lima, set LLAMA_CPP_BASE_URL=http://host.lima.internal:8080/v1
+  // and STRATA_BASE_URL=http://host.lima.internal:8081/v1.
+  // Export STRATA_API_KEY before launching OpenCode.
   "providers": {
-    "gpubox": {
-      "name": "gpubox",
+    "llama-cpp": {
+      "name": "llama.cpp",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "{env:GPUBOX_BASE_URL}"
+        "baseURL": "{env:LLAMA_CPP_BASE_URL}"
       },
       "models": {
         "qwen4": { "name": "Qwen4 35B-A3B" }
+      }
+    },
+    "strata": {
+      "name": "Strata",
+      "env": ["STRATA_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "{env:STRATA_BASE_URL}"
+      },
+      "models": {
+        "qwen4-gsq": {
+          "name": "Qwen4 35B-A3B GSQ-RCO IQ3_XXS",
+          "type": "chat",
+          "limit": {
+            "context": 262144,
+            "input": 253952,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": true
+          }
+        }
       }
     }
   }
