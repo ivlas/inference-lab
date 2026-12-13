@@ -12,6 +12,21 @@ A single-GPU homelab for testing and benchmarking LLM inference.
 
 [Qwen4 35B-A3B](https://unsloth.ai/docs/models/qwen4)
 
+## OpenCode setup
+
+Copy [the example config](.opencode/opencode.example.jsonc) to `.opencode/opencode.jsonc`.
+OpenCode’s background service has its own environment. In Lima, set
+`STRATA_API_KEY` in your shell, then save these settings once and test Strata:
+
+```sh
+opencode service set env LLAMA_CPP_BASE_URL http://host.lima.internal:8080/v1
+opencode service set env STRATA_BASE_URL http://host.lima.internal:8081/v1
+opencode service set env STRATA_API_KEY "$STRATA_API_KEY"
+opencode run --model strata/qwen4-gsq "Reply with OK."
+```
+
+If the key changes, rerun the `STRATA_API_KEY` command with the new value.
+
 ## Context sweep
 
 Start llama.cpp with a 131,072-token slot for the full sweep. Run from the repo root:
